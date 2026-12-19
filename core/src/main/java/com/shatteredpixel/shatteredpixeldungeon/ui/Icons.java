@@ -137,6 +137,13 @@ public enum Icons {
 	PURIGRO,
 	ARCNOR,
 	ALASTAIR,
+
+	/***********************
+	 * Any icons added after this point use Assets.Custom.CUSTOM_ICONS, instead of Assets.Interface.ICONS
+	 * This makes it easier for other devs to add new icons to Shattered without having to mess with
+	 * the base icons file, and manage changes to it from upstream
+	 ***********************/
+
 	HIKARI;
 
 	public Image get() {
@@ -144,7 +151,13 @@ public enum Icons {
 	}
 	
 	public static Image get( Icons type ) {
-		Image icon = new Image( Assets.Interfaces.ICONS );
+		Image icon;
+		if (type.ordinal() <= ALASTAIR.ordinal()){
+			icon = new Image(Assets.Interfaces.ICONS);
+		} else {
+			icon = new Image(Assets.Custom.ICONS_CUSTOM);
+		}
+
 		switch (type) {
 
 			case ENTER:
@@ -444,7 +457,7 @@ public enum Icons {
 				icon.scale.set(PixelScene.align(0.49f));
 				break;
 			case HIKARI:
-				icon.frame( icon.texture.uvRectBySize( 224, 96, 15, 19 ) );
+				icon.frame( icon.texture.uvRectBySize( 0, 0, 15, 19 ) );
 				break;
 
 		}
@@ -463,7 +476,8 @@ public enum Icons {
 			return 0;
 		}
 	}
-	
+
+	//not actually icons, uses item sprites
 	public static Image get( HeroClass cl ) {
 		switch (cl) {
 			case WARRIOR:
